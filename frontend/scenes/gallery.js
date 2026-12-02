@@ -6,10 +6,10 @@ VYRX3D.register("gallery", function (THREE) {
     { id: "fairy",   title: "Fairy Garden",     tag: "ethereal and mystical",     c: ["#2b1b4d", "#0d3b3b"] },
     { id: "ocean",   title: "Ocean Voyage",     tag: "beneath the surface",       c: ["#04243d", "#02101f"] },
     { id: "window",  title: "Window Seat",      tag: "New York, from above",      c: ["#2a2a3e", "#0b0b16"], ready: true },
-    { id: "drive",   title: "Night Drive",      tag: "the road, unspooling",      c: ["#2d1030", "#08060f"] },
+    { id: "drive",   title: "Night Drive",      tag: "the road, unspooling",      c: ["#2d1030", "#08060f"], ready: true },
     { id: "beach",   title: "Beach Ride",       tag: "a lonely seaside path",     c: ["#3b2a40", "#0e2a3d"] },
     { id: "hall",    title: "The Great Hall",   tag: "candlelit and ancient",     c: ["#3a2a14", "#0a0806"] },
-    { id: "train",   title: "Night Train",      tag: "the world slides by",       c: ["#1d2a36", "#07090d"] },
+    { id: "train",   title: "Night Train",      tag: "the world slides by",       c: ["#1d2a36", "#07090d"], ready: true },
     { id: "lantern", title: "Lantern Festival", tag: "a thousand lights rise",    c: ["#4a2f12", "#0b1830"] }
   ];
   const N = LIST.length, STEP = Math.PI * 2 / N, R = 17;
@@ -97,7 +97,7 @@ VYRX3D.register("gallery", function (THREE) {
     update(t, dt) {
       ang += (target - ang) * Math.min(1, dt * 5); ring.rotation.y = ang; dust.rotation.y = t * .02;
       portals.forEach((p, i) => {
-        let d = Math.abs(((p.a - ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI); d = Math.PI - d;   /* angular distance from front */
+        let d = Math.abs(((p.a - ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI); d = Math.PI - d;  
         const k = Math.max(0, 1 - d / 1.1), y = Math.sin(t * .8 + i) * .3;
         p.m.material.color.setScalar(.28 + .72 * k); p.fr.material.opacity = .25 + .75 * k; p.gl.material.opacity = .1 + .9 * k * k;
         p.m.position.y = p.fr.position.y = y; p.gl.position.y = y;
