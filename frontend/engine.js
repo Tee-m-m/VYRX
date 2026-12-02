@@ -14,6 +14,8 @@
         }
         E.hide(true);
         cur = reg[id](THREE);
+        E.id = id;
+        const ab = document.getElementById("again"); if (ab) ab.textContent = id === "gallery" ? "Leave" : "Gallery";
         E.resize();
         t0 = last = performance.now();
         canvas.classList.add("on");
@@ -26,6 +28,11 @@
       if (canvas && !instant) canvas.classList.remove("on");
       if (cur && cur.dispose) cur.dispose();
       cur = null;
+    },
+    go(id) {
+      const f = document.getElementById("flash");
+      f.style.transition = "opacity .45s"; f.style.opacity = 1;
+      setTimeout(() => { if (!E.show(id) && !cur) E.show("gallery"); f.style.transition = "opacity 1.4s"; f.style.opacity = 0; }, 480);
     },
     resize() {
       if (!renderer) return;
