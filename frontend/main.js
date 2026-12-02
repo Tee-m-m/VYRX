@@ -197,7 +197,7 @@ function frame(now){
   if(state==="warp"){
     const p=Math.min(1,(now-ws)/2400);speed=.0012+.075*p*p*p;pa=1-p;
     if(p>.84)flash.style.opacity=1;
-    if(p>=1){use3d=VYRX3D.show("city");state="scene";ss=now;speed=.025;document.body.classList.add("scene");flash.style.transition="opacity 2s";flash.style.opacity=0}
+    if(p>=1){use3d=VYRX3D.show("gallery");state="scene";ss=now;speed=.025;document.body.classList.add("scene");flash.style.transition="opacity 2s";flash.style.opacity=0}
   }else if(state==="scene"){speed+=(.0007-speed)*.03;sceneA=Math.min(1,(now-ss)/1800);pa=0}
   g.setTransform(D,0,0,D,0,0);g.fillStyle="#03030a";g.fillRect(0,0,W,H);
   starfield();
@@ -216,6 +216,7 @@ document.getElementById("enter").onclick=()=>{
   flash.style.transition="opacity .5s";
 };
 document.getElementById("again").onclick=()=>{
+  if(VYRX3D.id&&VYRX3D.id!=="gallery"){VYRX3D.go("gallery");return}
   document.body.classList.remove("scene");VYRX3D.hide();use3d=false;window.VYRX_TRACK&&VYRX_TRACK.stop();sceneA=0;state="intro";speed=.0012;intro.classList.remove("out");
 };
 build();requestAnimationFrame(frame);
