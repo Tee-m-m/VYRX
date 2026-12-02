@@ -309,3 +309,63 @@ body.scene #again{
 #gl.on{
     opacity:1
 }
+
+.gal{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:34px;
+    pointer-events:none;
+    opacity:0;
+    transition:opacity 1.2s .3s
+}
+
+.gal.on{
+    opacity:1
+}
+
+.gal .gi{
+    text-align:center
+}
+
+.gal button{
+    animation:none;
+    pointer-events:auto
+}
+
+.gal .nav{
+    padding:8px 20px 12px;
+    font-size:26px;
+    letter-spacing:0
+}
+
+.gal .gt{
+    font-family:"Syncopate",sans-serif;
+    font-size:clamp(14px,2.2vw,20px);
+    letter-spacing:.3em;
+    color:var(--champ);
+    text-shadow:0 0 14px rgba(232,201,138,.6)
+}
+
+.gal .gs{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;
+    font-weight:300;
+    font-size:21px;
+    color:#eadfc6;
+    margin:8px 0 18px
+}
+
+.gal .go[disabled]{
+    opacity:.45;
+    cursor:default;
+    box-shadow:none
+}
+
+body.in-gal .hint{
+    opacity:0
+}
