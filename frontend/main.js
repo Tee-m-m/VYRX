@@ -1,3 +1,5 @@
+let use3d=false;
+const sig=document.getElementById("sig");
 const c=document.getElementById("c"),g=c.getContext("2d");
 const flash=document.getElementById("flash"),intro=document.getElementById("intro");
 const sheen=document.getElementById("sheen"),hx=document.getElementById("hx"),hy=document.getElementById("hy");
@@ -189,18 +191,19 @@ function scene(t){
 function frame(now){
   const t=(now-t0)/1000;
   if(now-lastMove>2500){tx=Math.sin(t*.5)*.7;ty=Math.sin(t*.37)*.4}
-  px+=(tx-px)*.07;py+=(ty-py)*.07;
+  const fc=window.VYRX_FACE,faceOn=!!(fc&&now-fc.t<500);if(faceOn){tx=fc.x;ty=fc.y}
+  px+=(tx-px)*.07;py+=(ty-py)*.07;window.VYRX_HEAD={x:px,y:py};
   let pa=1;
   if(state==="warp"){
     const p=Math.min(1,(now-ws)/2400);speed=.0012+.075*p*p*p;pa=1-p;
     if(p>.84)flash.style.opacity=1;
-    if(p>=1){state="scene";ss=now;speed=.025;document.body.classList.add("scene");flash.style.transition="opacity 2s";flash.style.opacity=0}
+    if(p>=1){use3d=VYRX3D.show("city");state="scene";ss=now;speed=.025;document.body.classList.add("scene");flash.style.transition="opacity 2s";flash.style.opacity=0}
   }else if(state==="scene"){speed+=(.0007-speed)*.03;sceneA=Math.min(1,(now-ss)/1800);pa=0}
   g.setTransform(D,0,0,D,0,0);g.fillStyle="#03030a";g.fillRect(0,0,W,H);
   starfield();
   if(pa>0)portal(pa,t);
-  if(sceneA>0)scene(t);
-  if(state==="scene"){hx.textContent=px.toFixed(2);hy.textContent=(-py).toFixed(2);sheen.style.backgroundPosition=(50+px*45)+"% 0"}
+  if(sceneA>0&&!use3d)scene(t);
+  if(state==="scene"){sig.textContent=faceOn?"head tracking":"cursor sim";hx.textContent=px.toFixed(2);hy.textContent=(-py).toFixed(2);sheen.style.backgroundPosition=(50+px*45)+"% 0"}
   requestAnimationFrame(frame);
 }
 
@@ -208,10 +211,11 @@ addEventListener("pointermove",e=>{tx=(e.clientX/W-.5)*2;ty=(e.clientY/H-.5)*2;l
 addEventListener("resize",build);
 document.getElementById("enter").onclick=()=>{
   if(state!=="intro")return;
+  window.VYRX_TRACK&&VYRX_TRACK.start();
   state="warp";ws=performance.now();intro.classList.add("out");
   flash.style.transition="opacity .5s";
 };
 document.getElementById("again").onclick=()=>{
-  document.body.classList.remove("scene");sceneA=0;state="intro";speed=.0012;intro.classList.remove("out");
+  document.body.classList.remove("scene");VYRX3D.hide();use3d=false;window.VYRX_TRACK&&VYRX_TRACK.stop();sceneA=0;state="intro";speed=.0012;intro.classList.remove("out");
 };
 build();requestAnimationFrame(frame);

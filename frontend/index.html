@@ -1,4 +1,4 @@
-<html lang="en">
+<html>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -9,6 +9,7 @@
 
     <body>
         <canvas id="c"></canvas>
+        <canvas id="gl"></canvas>
         <div class="sheen" id="sheen"></div>
         <div class="vig"></div>
         <div class="frame"><i></i><i></i><i></i><i></i></div>
@@ -21,12 +22,14 @@
             <div class="eyebrow">a window between worlds</div>
             <div class="tw"><h1>VYRX</h1></div>
             <div class="rule"></div>
-            <div class="sub">Your screen is about to stop being a screen!</div>
+            <div class="sub">Your screen is about to stop being a screen.</div>
             <button id="enter">Step through</button>
         </div>
-
         <div id="flash"></div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+        <script src="engine.js"></script>
+        <script src="scenes/city.js"></script>
         <script src="main.js"></script>
-        
     </body>
 </html>

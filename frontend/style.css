@@ -1,5 +1,8 @@
 :root{
-    color-scheme:dark;--gold:#e8c98a;--champ:#f6e7c1;--rose:#d9a38f
+    color-scheme:dark;
+    --gold:#e8c98a;
+    --champ:#f6e7c1;
+    --rose:#d9a38f
 }
 
 html,body{
@@ -291,4 +294,18 @@ body.scene .sheen,body.scene .vig,body.scene .frame,body.scene .hud,body.scene .
 
 body.scene #again{
     pointer-events:auto
+}
+
+#gl{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:opacity 1.6s;
+    pointer-events:none
+}
+
+#gl.on{
+    opacity:1
 }
