@@ -17,13 +17,13 @@ VYRX3D.register("train", function (THREE) {
 
   const items = []; let travel = 0;
   const place = (o, z, base, L, v) => { o.position.z = z; scene.add(o); items.push({ o, base, L, v }); };
-  for (let i = 0; i < 3; i++) {                                     /* telegraph poles, close and fast */
+  for (let i = 0; i < 3; i++) {                                     
     const g = new THREE.Group(); const p = mk(new THREE.BoxGeometry(.13, 7, .13), 0x07090e); p.position.y = 3.5; g.add(p);
     const b = mk(new THREE.BoxGeometry(1.7, .1, .1), 0x07090e); b.position.y = 6.4; g.add(b); place(g, -5, i * 20, 60, 22);
   }
   for (let i = 0; i < 10; i++) { const t = mk(new THREE.SphereGeometry(1, 7, 5), 0x050a0b); t.scale.set(1.5 + r(), 2.5 + r() * 2.5, 1.5); t.position.y = t.scale.y * .8; place(t, -9, i * 9 + r() * 3, 90, 12); }
   for (let i = 0; i < 14; i++) { const t = mk(new THREE.SphereGeometry(1, 7, 5), 0x060b10); t.scale.set(3 + r() * 2, 4 + r() * 4, 3); t.position.y = t.scale.y * .7; place(t, -26, i * 10.7 + r() * 4, 150, 4.4); }
-  for (let i = 0; i < 6; i++) {                                     /* distant villages */
+  for (let i = 0; i < 6; i++) {                                    
     const n = 14, p = new Float32Array(n * 3); for (let k = 0; k < n; k++) p.set([r() * 12, .6 + r() * 3, r() * 5], k * 3);
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3));
     place(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffbe70, size: 2.6, map: glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })), -60, i * 40, 240, 1.8);
