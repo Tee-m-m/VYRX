@@ -2,10 +2,10 @@
 VYRX3D.register("gallery", function (THREE) {
   const LIST = [
     { id: "city",    title: "The City",         tag: "a night that never sleeps", c: ["#2a1840", "#05060f"], ready: true },
-    { id: "rain",    title: "Rainy Path",       tag: "a lonely evening walk",     c: ["#1b2433", "#0a0d14"] },
+    { id: "rain",    title: "Rainy Path",       tag: "a lonely evening walk",     c: ["#1b2433", "#0a0d14"], ready: true },
     { id: "fairy",   title: "Fairy Garden",     tag: "ethereal and mystical",     c: ["#2b1b4d", "#0d3b3b"] },
     { id: "ocean",   title: "Ocean Voyage",     tag: "beneath the surface",       c: ["#04243d", "#02101f"] },
-    { id: "window",  title: "Window Seat",      tag: "New York, from above",      c: ["#2a2a3e", "#0b0b16"] },
+    { id: "window",  title: "Window Seat",      tag: "New York, from above",      c: ["#2a2a3e", "#0b0b16"], ready: true },
     { id: "drive",   title: "Night Drive",      tag: "the road, unspooling",      c: ["#2d1030", "#08060f"] },
     { id: "beach",   title: "Beach Ride",       tag: "a lonely seaside path",     c: ["#3b2a40", "#0e2a3d"] },
     { id: "hall",    title: "The Great Hall",   tag: "candlelit and ancient",     c: ["#3a2a14", "#0a0806"] },
