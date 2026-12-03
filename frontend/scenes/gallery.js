@@ -3,12 +3,12 @@ VYRX3D.register("gallery", function (THREE) {
   const LIST = [
     { id: "city",    title: "The City",         tag: "a night that never sleeps", c: ["#2a1840", "#05060f"], ready: true },
     { id: "rain",    title: "Rainy Path",       tag: "a lonely evening walk",     c: ["#1b2433", "#0a0d14"], ready: true },
-    { id: "fairy",   title: "Fairy Garden",     tag: "ethereal and mystical",     c: ["#2b1b4d", "#0d3b3b"] },
+    { id: "fairy",   title: "Fairy Garden",     tag: "ethereal and mystical",     c: ["#2b1b4d", "#0d3b3b"], ready: true },
     { id: "ocean",   title: "Ocean Voyage",     tag: "beneath the surface",       c: ["#04243d", "#02101f"], ready: true },
     { id: "window",  title: "Window Seat",      tag: "New York, from above",      c: ["#2a2a3e", "#0b0b16"], ready: true },
     { id: "drive",   title: "Night Drive",      tag: "the road, unspooling",      c: ["#4a1060", "#0a0420"], ready: true },
     { id: "beach",   title: "Beach Ride",       tag: "a lonely seaside path",     c: ["#3b2a40", "#0e2a3d"], ready: true },
-    { id: "hall",    title: "The Great Hall",   tag: "candlelit and ancient",     c: ["#3a2a14", "#0a0806"] },
+    { id: "hall",    title: "The Great Hall",   tag: "candlelit and ancient",     c: ["#3a2a14", "#0a0806"], ready: true },
     { id: "train",   title: "Night Train",      tag: "the world slides by",       c: ["#1d2a36", "#07090d"], ready: true },
     { id: "lantern", title: "Lantern Festival", tag: "a thousand lights rise",    c: ["#4a2f12", "#0b1830"], ready: true }
   ];
