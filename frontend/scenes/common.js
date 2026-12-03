@@ -25,6 +25,7 @@ window.VX = {
       g.attributes.position.needsUpdate = true;
     };
   },
+
   buildings(boxes, fogC, fogD) {
     const mat = new THREE.ShaderMaterial({
       uniforms: { fogC: { value: fogC }, fogD: { value: fogD }, t: { value: 0 } },
@@ -53,5 +54,27 @@ window.VX = {
     });
     geo.setAttribute("seed", new THREE.InstancedBufferAttribute(seeds, 1)); mesh.frustumCulled = false;
     return mesh;
+  },
+  /* animated water plane */
+  water(o) {
+    const C = c => new THREE.Color(c);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(o.w, o.l), new THREE.ShaderMaterial({
+      uniforms: { t: { value: 0 }, deep: { value: C(o.deep) }, horizon: { value: C(o.horizon) }, glintC: { value: C(o.glintC) },
+        glintPos: { value: new THREE.Vector3(...o.glintPos) }, fogC: { value: C(o.fogC) }, fogD: { value: o.fogD } },
+      vertexShader: `varying vec3 vW; void main(){ vec4 wp=modelMatrix*vec4(position,1.); vW=wp.xyz; gl_Position=projectionMatrix*viewMatrix*wp; }`,
+      fragmentShader: `uniform float t,fogD; uniform vec3 deep,horizon,glintC,glintPos,fogC; varying vec3 vW;
+        void main(){
+          vec3 V=normalize(cameraPosition-vW); vec2 p=vW.xz*.35;
+          float dx=cos(p.x*1.3+t*.8)*1.3+cos((p.x+p.y)*2.1+t*1.1)*1.26+cos((p.x-p.y)*3.3-t*1.4)*1.32;
+          float dz=cos(p.y*1.7-t*.6)*1.7+cos((p.x+p.y)*2.1+t*1.1)*1.26-cos((p.x-p.y)*3.3-t*1.4)*1.32;
+          vec3 n=normalize(vec3(-dx*.05,1.,-dz*.05));
+          float f=pow(1.-max(dot(n,V),0.),3.);
+          vec3 col=mix(deep,horizon,f);
+          vec3 R=reflect(-V,n), Ld=normalize(glintPos-vW); float g=max(dot(R,Ld),0.);
+          col+=glintC*(pow(g,160.)*1.6+pow(g,18.)*.22);
+          float d=length(vW-cameraPosition), fg=1.-exp(-d*d*fogD*fogD);
+          gl_FragColor=vec4(mix(col,fogC,fg),1.); }`
+    }));
+    m.rotation.x = -Math.PI / 2; m.position.set(o.x, o.y, o.z); return m;
   }
 };
